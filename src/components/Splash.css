@@ -1,0 +1,124 @@
+.splash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    overflow: hidden;
+}
+
+.splash--fade {
+    opacity: 0;
+    transition: opacity 0.8s ease-out;
+}
+
+.splash__container {
+    position: relative;
+    z-index: 2;
+}
+
+.splash__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e50914;
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+    letter-spacing: -2px;
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+.splash__logo--active {
+    opacity: 1;
+    transform: scale(1.1);
+    transition: transform 4.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.5s ease-in;
+    animation: glow 4.5s infinite alternate;
+}
+
+.splash__letter {
+    font-size: 12rem;
+    text-shadow: 0 0 30px rgba(229, 9, 20, 0.6);
+    position: relative;
+}
+
+.splash__text {
+    font-size: 6rem;
+    margin-left: -8px;
+    clip-path: inset(0 100% 0 0);
+    animation: revealText 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards 0.8s;
+}
+
+@keyframes revealText {
+    0% {
+        clip-path: inset(0 100% 0 0);
+        transform: translateX(-20px);
+    }
+
+    100% {
+        clip-path: inset(0 0 0 0);
+        transform: translateX(0);
+    }
+}
+
+@keyframes glow {
+    from {
+        filter: drop-shadow(0 0 10px rgba(229, 9, 20, 0.4));
+    }
+
+    to {
+        filter: drop-shadow(0 0 40px rgba(229, 9, 20, 0.8));
+    }
+}
+
+.splash__vignette {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, transparent 30%, rgba(0, 0, 0, 0.8) 100%);
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* Light swipe effect across the logo */
+.splash__logo::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0.1) 50%,
+            rgba(255, 255, 255, 0) 100%);
+    transform: skewX(-25deg);
+    animation: swipe 2s ease-in-out forwards 1.2s;
+}
+
+@keyframes swipe {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 200%;
+    }
+}
+
+@media (max-width: 768px) {
+    .splash__letter {
+        font-size: 6rem;
+    }
+
+    .splash__text {
+        font-size: 3rem;
+    }
+}

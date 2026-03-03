@@ -1,0 +1,49 @@
+.app {
+  background-color: #111;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Layout container spacing - children handle their own offsets */
+.app {
+  overflow-x: hidden;
+}
+
+.app__myList {
+  margin-top: 100px;
+  margin-left: 60px;
+  /* Offset to clear the fixed Sidebar */
+  padding-left: 45px;
+  padding-right: 45px;
+  min-height: 100vh;
+}
+
+.app__myListTitle {
+  font-size: 4rem;
+  /* Matching the Banner scale */
+  font-weight: 900;
+  margin-bottom: 50px;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+
+
+/* Custom scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #333 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #333;
+  border-radius: 10px;
+}

@@ -1,0 +1,340 @@
+.nav {
+    position: fixed;
+    top: 0;
+    left: 60px;
+    width: calc(100% - 60px);
+    height: 70px;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    transition-timing-function: ease-in;
+    transition: all 0.4s;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 10%, transparent);
+}
+
+.nav__black {
+    background: #111;
+}
+
+.nav__left {
+    display: flex;
+    align-items: center;
+}
+
+.nav__logo {
+    cursor: pointer;
+    margin-right: 35px;
+    display: flex;
+    align-items: center;
+}
+
+.nav__logoText {
+    color: #e50914;
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: -2px;
+    transition: transform 0.3s;
+}
+
+.nav__logoText:hover {
+    transform: scale(1.05);
+}
+
+.nav__links {
+    display: flex;
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    gap: 32px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    align-items: center;
+}
+
+.nav__links li {
+    cursor: pointer;
+    transition: color 0.3s;
+    color: #e5e5e5;
+}
+
+.nav__links li:hover {
+    color: white;
+}
+
+.nav__pill {
+    padding: 10px 22px !important;
+    background-color: #e50914;
+    border-radius: 20px;
+    font-weight: 700 !important;
+    color: white !important;
+}
+
+.nav__right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav__searchToggle {
+    cursor: pointer;
+    padding: 10px;
+}
+
+.nav__searchIcon {
+    width: 22px;
+    height: 22px;
+    color: white;
+}
+
+.nav__avatar {
+    width: 35px;
+    height: 35px;
+    object-fit: cover;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.nav__avatar:hover {
+    transform: scale(1.1);
+}
+
+.nav__profile {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.nav__profileDropdown {
+    position: absolute;
+    top: 55px;
+    right: 0;
+    background: #111;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    min-width: 180px;
+    padding: 10px 0;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    z-index: 2000;
+}
+
+.nav__profileList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav__profileList li {
+    padding: 12px 20px;
+    font-size: 0.9rem;
+    color: #e5e5e5;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+}
+
+.nav__profileList li:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.nav__profileLogout {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 5px;
+    font-weight: 700;
+    color: #e50914 !important;
+}
+
+/* TV Search Overlay Redesign */
+.searchOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(10, 10, 10, 0.98);
+    z-index: 9999;
+    padding: 60px 80px;
+    display: flex;
+    flex-direction: column;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.searchOverlay__close {
+    position: absolute;
+    top: 30px;
+    right: 50px;
+    font-size: 2.5rem;
+    cursor: pointer;
+    color: #666;
+}
+
+.searchOverlay__close:hover {
+    color: white;
+}
+
+.searchOverlay__container {
+    display: flex;
+    gap: 60px;
+    margin-top: 40px;
+    height: 80vh;
+}
+
+.searchOverlay__left {
+    flex: 2;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 40px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.searchOverlay__title {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.searchOverlay__inputContainer {
+    width: 100%;
+}
+
+.searchOverlay__input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-bottom: 3px solid #e50914;
+    padding: 15px 20px;
+    font-size: 1.5rem;
+    color: white;
+    outline: none;
+    border-radius: 4px;
+}
+
+.searchOverlay__keyboard {
+    display: flex;
+    justify-content: center;
+}
+
+.searchOverlay__keys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    max-width: 450px;
+}
+
+.searchKey {
+    width: 42px;
+    height: 42px;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.1s;
+}
+
+.searchKey:hover {
+    background: #e50914;
+}
+
+.searchKey--wide {
+    width: 130px;
+}
+
+.searchKey--search {
+    width: auto;
+    padding: 0 30px;
+    background: #e50914;
+    color: white;
+}
+
+.searchOverlay__right {
+    flex: 3;
+    overflow-y: auto;
+    padding-right: 20px;
+}
+
+.searchOverlay__suggestTitle {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    color: #e50914;
+    font-weight: 700;
+}
+
+.searchOverlay__resultsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.searchResultCard {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.2s;
+    cursor: pointer;
+}
+
+.searchResultCard:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.searchResultCard__img {
+    height: 120px;
+    background-size: cover;
+    background-position: center;
+}
+
+.searchResultCard p {
+    padding: 10px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Scrollbar for right side results */
+.searchOverlay__right::-webkit-scrollbar {
+    width: 6px;
+}
+
+.searchOverlay__right::-webkit-scrollbar-thumb {
+    background: #e50914;
+    border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+    .nav {
+        padding: 0 20px;
+        height: 60px;
+        left: 0;
+        width: 100%;
+    }
+
+    .nav__links {
+        display: none;
+    }
+
+    .searchOverlay__container {
+        flex-direction: column;
+        overflow-y: auto;
+    }
+}

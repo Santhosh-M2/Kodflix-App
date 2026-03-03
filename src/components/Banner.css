@@ -1,0 +1,126 @@
+.banner {
+    color: white;
+    height: 75vh;
+    min-height: 480px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center 20%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-left: 60px;
+    /* Offset for sidebar */
+}
+
+.banner__contents {
+    margin-left: 60px;
+    /* Added margin on top of offset */
+    padding-top: 100px;
+    max-width: 600px;
+    z-index: 10;
+}
+
+.banner__title {
+    font-size: 4rem;
+    font-weight: 800;
+    padding-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+.banner__metadata {
+    display: flex;
+    gap: 15px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.banner__rating {
+    color: #46d369;
+}
+
+.banner__streams {
+    color: #e5e5e5;
+    opacity: 0.8;
+}
+
+.banner__description {
+    line-height: 1.4;
+    padding-top: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.45);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    line-clamp: 3;
+    overflow: hidden;
+}
+
+.banner__buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 1.5rem;
+}
+
+.banner__button {
+    cursor: pointer;
+    font-weight: 700;
+    border-radius: 4px;
+    padding: 0.6rem 2rem;
+    outline: none;
+    border: none;
+    font-size: 1.1rem;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.banner__button--play {
+    background-color: #e50914;
+    color: white;
+}
+
+.banner__button--play:hover {
+    background-color: #f1121d;
+    transform: scale(1.05);
+}
+
+.banner__button--mylist {
+    background-color: rgba(109, 109, 110, 0.7);
+    color: white;
+}
+
+.banner__button--mylist:hover {
+    background-color: rgba(109, 109, 110, 0.4);
+}
+
+.sidebar+.banner {
+    /* To explicitly ensure spacing if needed */
+}
+
+.banner--fadeBottom {
+    position: absolute;
+    bottom: -2px;
+    width: 100%;
+    height: 15rem;
+    background-image: linear-gradient(180deg,
+            transparent,
+            rgba(37, 37, 37, 0.61) 50%,
+            #111 100%);
+}
+
+@media (max-width: 768px) {
+    .banner {
+        margin-left: 0;
+    }
+
+    .banner__contents {
+        margin-left: 30px;
+        padding-top: 140px;
+        max-width: 90%;
+    }
+}
