@@ -3,7 +3,7 @@ import axios from '../api/axios';
 import requests from '../api/requests';
 import './Banner.css';
 
-function Banner({ movie: selectedMovie, showToast }) {
+function Banner({ movie: selectedMovie, showToast, onMovieClick }) {
     const [randomMovie, setRandomMovie] = useState([]);
 
     useEffect(() => {
@@ -49,8 +49,8 @@ function Banner({ movie: selectedMovie, showToast }) {
                 </div>
 
                 <div className="banner__buttons">
-                    <button className="banner__button banner__button--play" onClick={() => showToast(`Starting ${movie?.title || movie?.name}`)}>Play</button>
-                    <button className="banner__button banner__button--mylist" onClick={() => showToast(`${movie?.title || movie?.name} added to My List!`)}>My List</button>
+                    <button className="banner__button banner__button--play" onClick={() => onMovieClick(selectedMovie || randomMovie)}>Play</button>
+                    <button className="banner__button banner__button--mylist" onClick={() => showToast(`${(selectedMovie || randomMovie)?.title || (selectedMovie || randomMovie)?.name} added to My List!`)}>My List</button>
                 </div>
 
                 <div className="banner__description">

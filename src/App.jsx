@@ -7,10 +7,12 @@ import Nav from './components/Nav';
 import Sidebar from './components/Sidebar';
 import Toast from './components/Toast';
 import Splash from './components/Splash';
+import VideoModal from './components/VideoModal';
 
 function App() {
   const [isIntroFinished, setIsIntroFinished] = useState(false);
   const [selectedMovie, setSelectedMovie] = useState(null);
+  const [videoModalMovie, setVideoModalMovie] = useState(null);
   const [showMyList, setShowMyList] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [toast, setToast] = useState({ message: '', visible: false });
@@ -20,7 +22,7 @@ function App() {
   };
 
   const handleMovieSelect = (movie) => {
-    setSelectedMovie(movie);
+    setVideoModalMovie(movie);
     setShowMyList(false);
     setIsSearchOpen(false);
   };
@@ -61,7 +63,7 @@ function App() {
 
           {!showMyList ? (
             <>
-              <Banner movie={selectedMovie} showToast={showToast} />
+              <Banner movie={selectedMovie} showToast={showToast} onMovieClick={handleMovieSelect} />
               <Row
                 title="CINIFLIX ORIGINALS"
                 fetchUrl={requests.fetchNetflixOriginals}
@@ -146,6 +148,13 @@ function App() {
             visible={toast.visible}
             onClose={() => setToast({ ...toast, visible: false })}
           />
+
+          {videoModalMovie && (
+            <VideoModal
+              movie={videoModalMovie}
+              onClose={() => setVideoModalMovie(null)}
+            />
+          )}
         </>
       )}
     </div>
